@@ -1,9 +1,7 @@
 import { getAccentColors } from '../theme/colors';
 import { Link } from 'expo-router';
 import { Image, Pressable, StyleSheet, Text, View, useColorScheme } from 'react-native';
-import { useItemActivity } from '../state/ItemActivity';
 import { formatItemAge, type ItemReport } from '../utils';
-import { ItemAction } from './ItemAction';
 
 export function ItemCard({ item }: { item: ItemReport }) {
   const dark = useColorScheme() === 'dark';
@@ -11,7 +9,6 @@ export function ItemCard({ item }: { item: ItemReport }) {
   const text = dark ? '#F8FAFC' : '#0F172A';
   const muted = dark ? '#B8B8B8' : '#475569';
   const border = dark ? '#454545' : '#CBD5E1';
-  const { activity, toggleFavorite } = useItemActivity(item.id);
 
   return (
     <View style={[styles.card, { backgroundColor: dark ? '#202020' : '#FFFFFF', borderColor: border }]}>
@@ -19,14 +16,6 @@ export function ItemCard({ item }: { item: ItemReport }) {
         {item.image
           ? <Image source={{ uri: item.image }} style={styles.image} accessible={false} />
           : <Text style={styles.noPhoto}>No photo</Text>}
-        <View style={styles.favorite}>
-          <ItemAction
-            label={activity.favorite ? 'Remove from favorites' : 'Add to favorites'}
-            symbol={activity.favorite ? '♥' : '♡'}
-            active={!!activity.favorite}
-            onPress={toggleFavorite}
-          />
-        </View>
       </View>
 
       <View style={styles.details}>
@@ -63,7 +52,6 @@ const styles = StyleSheet.create({
   photo: { width: '29%', aspectRatio: 1, overflow: 'hidden', justifyContent: 'center', alignItems: 'center', borderRadius: 14, backgroundColor: '#DCE3EA' },
   noPhoto: { color: '#475569', fontSize: 12 },
   image: { width: '100%', height: '100%' },
-  favorite: { position: 'absolute', top: 5, start: 5 },
   details: { flex: 1, minWidth: 0, gap: 5 },
   metadata: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 },
   badge: { paddingHorizontal: 7, borderWidth: 1, borderRadius: 10, fontSize: 11, textTransform: 'uppercase', letterSpacing: 0.7 },
