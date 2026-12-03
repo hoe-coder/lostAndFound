@@ -6,14 +6,13 @@
   <component name="ChangeListManager">
     <list default="true" id="a2d46eed-5ff2-4ce0-90f8-2a738629d887" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(tabs)/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(tabs)/index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/items/[id].tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/items/[id].tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
-  </component>
-  <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="49" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -33,24 +32,16 @@
               <option name="branches">
                 <list>
                   <RecentBranch>
+                    <option name="branchName" value="fix/input-lecturer" />
+                    <option name="lastUsedInstant" value="1795702910" />
+                  </RecentBranch>
+                  <RecentBranch>
                     <option name="branchName" value="feat/bottom-nav" />
                     <option name="lastUsedInstant" value="1795692320" />
                   </RecentBranch>
                   <RecentBranch>
                     <option name="branchName" value="main" />
                     <option name="lastUsedInstant" value="1795691707" />
-                  </RecentBranch>
-                  <RecentBranch>
-                    <option name="branchName" value="feat/create-report" />
-                    <option name="lastUsedInstant" value="1795691701" />
-                  </RecentBranch>
-                  <RecentBranch>
-                    <option name="branchName" value="feat/startpage" />
-                    <option name="lastUsedInstant" value="1795685662" />
-                  </RecentBranch>
-                  <RecentBranch>
-                    <option name="branchName" value="feat/layout" />
-                    <option name="lastUsedInstant" value="1795685250" />
                   </RecentBranch>
                 </list>
               </option>
@@ -73,61 +64,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="2.144331828759899" />
-      <entry key="MS500" value="4.448642994402624" />
-      <entry key="S2" value="7.615949282895286" />
-      <entry key="S5" value="12.394055709424755" />
-      <entry key="S10" value="25.374694885865132" />
-      <entry key="S30" value="61.706598126521065" />
-      <entry key="S60" value="81.50676540132757" />
-      <entry key="M2" value="94.45423775173867" />
-      <entry key="M5" value="109.8240090966693" />
-      <entry key="M10" value="158.66623238282529" />
-      <entry key="M15" value="218.3002336940328" />
-      <entry key="M30" value="381.77794665098963" />
-      <entry key="H1" value="624.5375309727973" />
-      <entry key="H2" value="894.5142976767758" />
-      <entry key="H4" value="1115.6737006896371" />
-      <entry key="D1" value="1375.0914248497247" />
-      <entry key="W1" value="1428.7522025998185" />
+      <entry key="MS100" value="1.3487882086692315" />
+      <entry key="MS500" value="3.3085256974319552" />
+      <entry key="S2" value="7.793293779430862" />
+      <entry key="S5" value="10.02304571185732" />
+      <entry key="S10" value="11.483359037467597" />
+      <entry key="S30" value="21.245526642506714" />
+      <entry key="S60" value="44.4384681503749" />
+      <entry key="M2" value="93.9767055576967" />
+      <entry key="M5" value="175.30195741473793" />
+      <entry key="M10" value="253.85970374654332" />
+      <entry key="M15" value="323.3297675754777" />
+      <entry key="M30" value="498.8824859689518" />
+      <entry key="H1" value="751.9410380255347" />
+      <entry key="H2" value="1032.2487721582431" />
+      <entry key="H4" value="1262.3885565433627" />
+      <entry key="D1" value="1533.1911668024466" />
+      <entry key="W1" value="1589.322515184205" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="5.1656737149430033E-244" />
-      <entry key="S5" value="4.863395293980652E-98" />
-      <entry key="S10" value="2.3384193470410706E-49" />
-      <entry key="S30" value="8.432835940132754E-17" />
-      <entry key="S60" value="1.2664257648009691E-8" />
-      <entry key="M2" value="1.5810616529840334E-4" />
-      <entry key="M5" value="0.04574073116215571" />
-      <entry key="M10" value="0.3224408883142281" />
-      <entry key="M15" value="0.7342100226070443" />
-      <entry key="M30" value="2.959435594084104" />
-      <entry key="H1" value="9.226638186679546" />
-      <entry key="H2" value="18.48966166680913" />
-      <entry key="H4" value="26.951402374334712" />
-      <entry key="D1" value="37.40754984202884" />
-      <entry key="W1" value="39.617793842679404" />
+      <entry key="MS500" value="1.835652291326079E-135" />
+      <entry key="S2" value="2.069891614707819E-34" />
+      <entry key="S5" value="3.360307660950787E-14" />
+      <entry key="S10" value="1.833114197465823E-7" />
+      <entry key="S30" value="0.005680630052135384" />
+      <entry key="S60" value="0.07536995532493927" />
+      <entry key="M2" value="0.2745744491828449" />
+      <entry key="M5" value="0.6222776755264288" />
+      <entry key="M10" value="1.0153395353841734" />
+      <entry key="M15" value="1.449970598380826" />
+      <entry key="M30" value="3.6111640874813187" />
+      <entry key="H1" value="9.760535083800269" />
+      <entry key="H2" value="19.03858801664827" />
+      <entry key="H4" value="27.625627523110648" />
+      <entry key="D1" value="38.33251649373012" />
+      <entry key="W1" value="40.606447086785735" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.0842589655695862" />
-      <entry key="MS500" value="4.420961375650733" />
-      <entry key="S2" value="7.60086567111157" />
-      <entry key="S5" value="12.383651750005136" />
-      <entry key="S10" value="25.35984873625604" />
-      <entry key="S30" value="61.68068801706644" />
-      <entry key="S60" value="81.48508745137507" />
-      <entry key="M2" value="94.44023755230366" />
-      <entry key="M5" value="109.86266447208062" />
-      <entry key="M10" value="158.98330429533647" />
-      <entry key="M15" value="219.02880798658146" />
-      <entry key="M30" value="384.72901283390445" />
-      <entry key="H1" value="633.752807496082" />
-      <entry key="H2" value="912.9932084170156" />
-      <entry key="H4" value="1142.6174528134536" />
-      <entry key="D1" value="1412.4972352069683" />
-      <entry key="W1" value="1468.3697339705952" />
+      <entry key="MS100" value="1.3043544641130587" />
+      <entry key="MS500" value="3.287776542840422" />
+      <entry key="S2" value="7.780271212528096" />
+      <entry key="S5" value="10.016192750665823" />
+      <entry key="S10" value="11.478816388152847" />
+      <entry key="S30" value="21.241151875067708" />
+      <entry key="S60" value="44.500058516996276" />
+      <entry key="M2" value="94.23679332509705" />
+      <entry key="M5" value="175.91362778568802" />
+      <entry key="M10" value="254.86719258630657" />
+      <entry key="M15" value="324.77240514847125" />
+      <entry key="M30" value="502.48463119687233" />
+      <entry key="H1" value="761.690014938199" />
+      <entry key="H2" value="1051.276495230122" />
+      <entry key="H4" value="1290.0064401208183" />
+      <entry key="D1" value="1571.5219165317972" />
+      <entry key="W1" value="1629.9286954849101" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -147,7 +138,7 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;fix/input-lecturer&quot;,
     &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
     &quot;last_opened_file_path&quot;: &quot;/opt/homebrew/var/www/lostAndFound/src/app&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
@@ -202,7 +193,8 @@
       <workItem from="1795699194881" duration="97000" />
       <workItem from="1795699294293" duration="12000" />
       <workItem from="1795699912894" duration="629000" />
-      <workItem from="1795700597259" duration="869000" />
+      <workItem from="1795700597259" duration="1949000" />
+      <workItem from="1796301850353" duration="970000" />
     </task>
     <servers />
   </component>

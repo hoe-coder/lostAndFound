@@ -1,10 +1,12 @@
 import { getAccentColors } from '../../theme/colors';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useRef, useState, type ComponentRef } from 'react';
+import { useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
   Image,
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
   ScrollView,
   Share,
@@ -60,7 +62,6 @@ function ItemDetail({ item, dark, goBack }: { item: ItemReport; dark: boolean; g
   const { activity, toggleFavorite, markReported, saveClaim } = useItemActivity(item.id);
   const [editingMessage, setEditingMessage] = useState(false);
   const [message, setMessage] = useState('');
-  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const { accent, onAccent } = getAccentColors(dark);
   const text = dark ? '#F8FAFC' : '#0F172A';
   const muted = dark ? '#B8B8B8' : '#475569';
@@ -93,71 +94,72 @@ function ItemDetail({ item, dark, goBack }: { item: ItemReport; dark: boolean; g
   }
 
   return (
-    <SafeAreaView style={[styles.screen, { backgroundColor: dark ? '#141414' : '#F8FAFC' }]}>
-      <ScrollView
-        ref={scroll}
-        keyboardShouldPersistTaps="handled"
-        onContentSizeChange={() => {
-          if (editingMessage) scroll.current?.scrollToEnd({ animated: true });
-        }}
-        style={styles.scroll}
-      >
-        <View style={styles.hero}>
-          {item.image ? (
-            <Image
-              source={{ uri: item.image }}
-              style={styles.heroImage}
-              resizeMode="contain"
-              accessibilityLabel={item.title}
-              accessible
-            />
-          ) : (
-            <Text style={styles.noPhoto}>No photo</Text>
-          )}
-          <View style={styles.toolbar}>
-            <ItemAction label="Back to items" symbol="‹" onPress={goBack} />
-            <View style={styles.toolbarActions}>
-              <ItemAction
-                label={activity.favorite ? 'Remove from favorites' : 'Add to favorites'}
-                symbol={activity.favorite ? '♥' : '♡'}
-                active={!!activity.favorite}
-                onPress={toggleFavorite}
+    <KeyboardAvoidingView
+      style={[styles.screen, { backgroundColor: dark ? '#141414' : '#F8FAFC' }]}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
+      <SafeAreaView style={styles.screen}>
+        <ScrollView keyboardShouldPersistTaps="handled" style={styles.screen}>
+          <View style={styles.hero}>
+            {item.image ? (
+              <Image
+                source={{ uri: item.image }}
+                style={styles.heroImage}
+                resizeMode="contain"
+                accessibilityLabel={item.title}
+                accessible
               />
-              <ItemAction label="Share item" symbol="↗" onPress={shareItem} />
-              <ItemAction
-                label={activity.reported ? 'Report saved' : 'Report item'}
-                symbol="⚑"
-                active={!!activity.reported}
-                onPress={reportItem}
-              />
+            ) : (
+              <Text style={styles.noPhoto}>No photo</Text>
+            )}
+            <View style={styles.toolbar}>
+              <ItemAction label="Back to items" symbol="‹" onPress={goBack} />
+              <View style={styles.toolbarActions}>
+                <ItemAction
+                  label={activity.favorite ? 'Remove from favorites' : 'Add to favorites'}
+                  symbol={activity.favorite ? '♥' : '♡'}
+                  active={!!activity.favorite}
+                  onPress={toggleFavorite}
+                />
+                <ItemAction label="Share item" symbol="↗" onPress={shareItem} />
+                <ItemAction
+                  label={activity.reported ? 'Report saved' : 'Report item'}
+                  symbol="⚑"
+                  active={!!activity.reported}
+                  onPress={reportItem}
+                />
+              </View>
             </View>
           </View>
-        </View>
 
-        <View style={styles.content}>
-          <View style={styles.metadata}>
-            <Text style={[styles.badge, { borderColor: border, color: muted }]}>{item.status}</Text>
-            <Text style={[styles.eyebrow, { color: muted }]}>{item.category}</Text>
-          </View>
-          <Text accessibilityRole="header" style={[styles.title, { color: text }]}>{item.title}</Text>
-
-          <View style={[styles.info, { backgroundColor: surface, borderColor: border }]}>
-            <View style={styles.place}>
-              <Text style={[styles.location, { color: text }]}>{item.location}</Text>
-              {!!item.locationDetail && <Text style={{ color: muted }}>{item.locationDetail}</Text>}
+          <View style={styles.content}>
+            <View style={styles.metadata}>
+              <Text style={[styles.badge, { borderColor: border, color: muted }]}>{item.status}</Text>
+              <Text style={[styles.eyebrow, { color: muted }]}>{item.category}</Text>
             </View>
-            <Text style={[styles.body, { color: text }]}>{postedAt}</Text>
-            <Text style={[styles.body, { color: text }]}>Posted by {item.postedBy}</Text>
-          </View>
+            <Text accessibilityRole="header" style={[styles.title, { color: text }]}>{item.title}</Text>
 
-          <View style={styles.description}>
-            <Text accessibilityRole="header" style={[styles.eyebrow, { color: muted }]}>Description</Text>
-            <Text style={[styles.body, { color: text }]}>{item.description}</Text>
-          </View>
+            <View style={[styles.info, { backgroundColor: surface, borderColor: border }]}>
+              <View style={styles.place}>
+                <Text style={[styles.location, { color: text }]}>{item.location}</Text>
+                {!!item.locationDetail && <Text style={{ color: muted }}>{item.locationDetail}</Text>}
+              </View>
+              <Text style={[styles.body, { color: text }]}>{postedAt}</Text>
+              <Text style={[styles.body, { color: text }]}>Posted by {item.postedBy}</Text>
+            </View>
 
-          <Text style={[styles.note, { color: muted, borderColor: border }]}>
-            {savedMessage ? 'Message saved for this demo session.' : 'Messages stay in this demo session.'}
-          </Text>
+            <View style={styles.description}>
+              <Text accessibilityRole="header" style={[styles.eyebrow, { color: muted }]}>Description</Text>
+              <Text style={[styles.body, { color: text }]}>{item.description}</Text>
+            </View>
+
+            <Text style={[styles.note, { color: muted, borderColor: border }]}>
+              {savedMessage ? 'Message saved for this demo session.' : 'Messages stay in this demo session.'}
+            </Text>
+          </View>
+        </ScrollView>
+
+        <View style={[styles.footer, { borderColor: border }]}>
           {editingMessage && (
             <View style={styles.description}>
               <Text style={[styles.eyebrow, { color: muted }]}>Message</Text>
@@ -173,46 +175,44 @@ function ItemDetail({ item, dark, goBack }: { item: ItemReport; dark: boolean; g
               />
             </View>
           )}
+          <View style={styles.footerActions}>
+            {editingMessage && (
+              <Pressable accessibilityRole="button" onPress={() => setEditingMessage(false)} style={styles.cancel}>
+                <Text style={[styles.buttonLabel, { color: text }]}>Cancel</Text>
+              </Pressable>
+            )}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityState={{ disabled: editingMessage && !message.trim() }}
+              disabled={editingMessage && !message.trim()}
+              style={[
+                styles.primary,
+                { backgroundColor: accent },
+                editingMessage && !message.trim() && styles.disabled,
+              ]}
+              onPress={() => {
+                if (editingMessage) {
+                  saveClaim(message.trim());
+                  setEditingMessage(false);
+                } else {
+                  setMessage(savedMessage ?? '');
+                  setEditingMessage(true);
+                }
+              }}
+            >
+              <Text style={[styles.buttonLabel, { color: onAccent }]}>
+                {editingMessage ? 'Save message' : savedMessage ? 'Edit message' : actionLabel}
+              </Text>
+            </Pressable>
+          </View>
         </View>
-      </ScrollView>
-
-      <View style={[styles.footer, { borderColor: border }]}>
-        {editingMessage && (
-          <Pressable accessibilityRole="button" onPress={() => setEditingMessage(false)} style={styles.cancel}>
-            <Text style={[styles.buttonLabel, { color: text }]}>Cancel</Text>
-          </Pressable>
-        )}
-        <Pressable
-          accessibilityRole="button"
-          accessibilityState={{ disabled: editingMessage && !message.trim() }}
-          disabled={editingMessage && !message.trim()}
-          style={[
-            styles.primary,
-            { backgroundColor: accent },
-            editingMessage && !message.trim() && styles.disabled,
-          ]}
-          onPress={() => {
-            if (editingMessage) {
-              saveClaim(message.trim());
-              setEditingMessage(false);
-            } else {
-              setMessage(savedMessage ?? '');
-              setEditingMessage(true);
-            }
-          }}
-        >
-          <Text style={[styles.buttonLabel, { color: onAccent }]}>
-            {editingMessage ? 'Save message' : savedMessage ? 'Edit message' : actionLabel}
-          </Text>
-        </Pressable>
-      </View>
-    </SafeAreaView>
+      </SafeAreaView>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  scroll: { flex: 1 },
   empty: { flex: 1, padding: 24, gap: 20 },
   hero: { aspectRatio: 1.45, justifyContent: 'center', alignItems: 'center', backgroundColor: '#DEE7EB' },
   noPhoto: { color: '#475569', fontSize: 15 },
@@ -233,8 +233,9 @@ const styles = StyleSheet.create({
   body: { fontSize: 15, lineHeight: 22 },
   description: { gap: 8 },
   note: { borderWidth: 1, borderRadius: 14, padding: 12, fontSize: 14, lineHeight: 20 },
-  input: { minHeight: 90, textAlignVertical: 'top', padding: 10, borderWidth: 1, borderRadius: 12, fontSize: 16 },
-  footer: { flexDirection: 'row', gap: 8, borderTopWidth: StyleSheet.hairlineWidth, paddingHorizontal: 18, paddingVertical: 10 },
+  input: { minHeight: 90, maxHeight: 120, textAlignVertical: 'top', padding: 10, borderWidth: 1, borderRadius: 12, fontSize: 16 },
+  footer: { gap: 10, borderTopWidth: StyleSheet.hairlineWidth, paddingHorizontal: 18, paddingVertical: 10 },
+  footerActions: { flexDirection: 'row', gap: 8 },
   primary: { flex: 1, minHeight: 48, justifyContent: 'center', alignItems: 'center', borderRadius: 24, paddingHorizontal: 12 },
   cancel: { minHeight: 48, justifyContent: 'center', paddingHorizontal: 12 },
   buttonLabel: { fontSize: 16, fontWeight: '700' },
