@@ -1,7 +1,6 @@
-import Ionicons from '@react-native-vector-icons/ionicons';
-import { Link, Stack, useSegments } from 'expo-router';
+import { Stack, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Pressable, StyleSheet, View, useColorScheme } from 'react-native';
+import { StyleSheet, View, useColorScheme } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { UserInfo } from '../components/UserInfo';
 import { HeaderBar } from '../layout/HeaderBar';
@@ -9,11 +8,10 @@ import { ItemReportsProvider } from '../state/ItemReports';
 import { ItemActivityProvider } from '../state/ItemActivity';
 import { currentUser } from '../state/currentUser';
 import { UserProfileProvider, useUserProfile } from '../state/UserProfile';
-import { getAccentColors } from '../theme/colors';
 
 export default function RootLayout() {
   const [section] = useSegments();
-  const showHeader = section !== 'items' && section !== 'messages' && section !== 'profile' && section !== 'notifications';
+  const showHeader = section !== 'items' && section !== 'messages' && section !== 'profile';
   const dark = useColorScheme() === 'dark';
   const backgroundColor = dark ? '#0F172A' : '#F8FAFC';
 
@@ -28,7 +26,7 @@ export default function RootLayout() {
               {showHeader && (
                 <HeaderBar
                   title="Lost&Found"
-                  action={<HeaderActions dark={dark} />}
+                  action={<HeaderProfile />}
                 />
               )}
 
@@ -43,16 +41,11 @@ export default function RootLayout() {
   );
 }
 
-function HeaderActions({ dark }: { dark: boolean }) {
+function HeaderProfile() {
   const { displayName } = useUserProfile();
 
   return (
-    <View style={styles.actions}>
-      <Link href="/notifications" push asChild>
-        <Pressable accessibilityRole="link" accessibilityLabel="Notifications" style={styles.bell}>
-          <Ionicons name="notifications-outline" color={getAccentColors(dark).accent} size={24} accessible={false} />
-        </Pressable>
-      </Link>
+    <View style={styles.profile}>
       <UserInfo firstName={displayName} image={currentUser.avatar} />
     </View>
   );
@@ -60,6 +53,5 @@ function HeaderActions({ dark }: { dark: boolean }) {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  actions: { flexDirection: 'row', alignItems: 'center', gap: 4, maxWidth: '65%' },
-  bell: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  profile: { flexDirection: 'row', alignItems: 'center', maxWidth: '65%' },
 });

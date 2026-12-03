@@ -1,11 +1,11 @@
 import Ionicons from '@react-native-vector-icons/ionicons';
-import { Link, useRouter, type Href } from 'expo-router';
+import { Link, type Href } from 'expo-router';
 import { FlatList, Pressable, StyleSheet, Text, View, useColorScheme } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useReturnMessageActivity } from '../state/ItemActivity';
-import { useItemReports } from '../state/ItemReports';
-import { getAccentColors } from '../theme/colors';
-import { getItemById } from '../utils';
+import { useReturnMessageActivity } from '../../state/ItemActivity';
+import { useItemReports } from '../../state/ItemReports';
+import { getAccentColors } from '../../theme/colors';
+import { getItemById } from '../../utils';
 
 type Notification = {
   id: string;
@@ -17,7 +17,6 @@ type Notification = {
 };
 
 export default function NotificationsPage() {
-  const router = useRouter();
   const { reports, loading } = useItemReports();
   const messages = useReturnMessageActivity();
   const dark = useColorScheme() === 'dark';
@@ -45,23 +44,13 @@ export default function NotificationsPage() {
   ];
   notifications.sort((first, second) => (second.createdAt ?? '').localeCompare(first.createdAt ?? ''));
 
-  function goBack() {
-    if (router.canGoBack()) router.back();
-    else router.replace('/');
-  }
-
   return (
-    <SafeAreaView style={styles.screen}>
-      <View style={styles.header}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Go back" onPress={goBack} style={styles.back}>
-          <Ionicons name="chevron-back" size={24} color={accent} accessible={false} />
-        </Pressable>
-        <Text accessibilityRole="header" style={[styles.heading, { color }]}>Notifications</Text>
-      </View>
+    <SafeAreaView edges={['left', 'right']} style={styles.screen}>
       <FlatList
         data={notifications}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.content}
+        ListHeaderComponent={<Text accessibilityRole="header" style={[styles.heading, { color }]}>Notifications</Text>}
         ListEmptyComponent={
           <View style={[styles.empty, { borderColor: dark ? '#334155' : '#CBD5E1' }]}>
             <Ionicons name="notifications-outline" size={28} color={accent} accessible={false} />
@@ -93,8 +82,6 @@ export default function NotificationsPage() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingTop: 8 },
-  back: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   heading: { fontSize: 24, fontWeight: '700' },
   content: { gap: 12, padding: 16 },
   empty: { alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 16, padding: 20 },
