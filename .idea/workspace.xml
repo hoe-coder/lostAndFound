@@ -4,13 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a2d46eed-5ff2-4ce0-90f8-2a738629d887" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/(tabs)/_layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(tabs)/_layout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/_layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/_layout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/notifications.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/layout/BottomNavigation.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/layout/BottomNavigation.tsx" afterDir="false" />
-    </list>
+    <list default="true" id="a2d46eed-5ff2-4ce0-90f8-2a738629d887" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -197,7 +191,7 @@
       <workItem from="1795699912894" duration="629000" />
       <workItem from="1795700597259" duration="1949000" />
       <workItem from="1796301850353" duration="1300000" />
-      <workItem from="1796304435233" duration="84000" />
+      <workItem from="1796304435233" duration="1295000" />
     </task>
     <servers />
   </component>
